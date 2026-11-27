@@ -1,0 +1,11 @@
+services:
+  api:
+    build: .
+    restart: unless-stopped
+    init: true
+    env_file: .env
+    environment:
+      NODE_ENV: production
+    ports:
+      - '127.0.0.1:5000:5000'
+    stop_grace_period: 20s

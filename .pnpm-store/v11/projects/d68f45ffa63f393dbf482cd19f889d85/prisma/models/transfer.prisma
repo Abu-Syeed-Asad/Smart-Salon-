@@ -1,0 +1,14 @@
+model Transfer {
+  id           String    @id @default(uuid())
+  ticketId     String
+  ticket       Ticket    @relation(fields: [ticketId], references: [id])
+  managerId    String
+  fromCutterId String
+  toCutterId   String
+  oldSerial    Int
+  newSerial    Int?
+  reason       String
+  consent      Consent   @default(PENDING)
+  consentAt    DateTime?
+  createdAt    DateTime  @default(now())
+}

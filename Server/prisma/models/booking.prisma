@@ -1,0 +1,9 @@
+model Booking {
+  id         String   @id @default(uuid())
+  customerId String
+  customer   Customer @relation(fields: [customerId], references: [id])
+  tokenHash  String   @unique
+  date       String
+  tickets    Ticket[]
+  createdAt  DateTime @default(now())
+}

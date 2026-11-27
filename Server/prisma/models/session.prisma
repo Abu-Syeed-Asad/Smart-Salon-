@@ -1,0 +1,6 @@
+model Session {
+  tokenHash String   @id
+  staffId   String
+  staff     Staff    @relation(fields: [staffId], references: [id])
+  expiresAt DateTime
+}

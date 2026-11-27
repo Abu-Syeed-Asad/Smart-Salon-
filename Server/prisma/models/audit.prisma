@@ -1,0 +1,7 @@
+model Audit {
+  id        String   @id @default(uuid())
+  actor     String
+  action    String
+  target    String
+  createdAt DateTime @default(now())
+}

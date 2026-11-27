@@ -1,0 +1,8 @@
+enum Status {
+  BOOKED
+  WAITING
+  SERVING
+  COMPLETED
+  CANCELLED
+  NO_SHOW
+}

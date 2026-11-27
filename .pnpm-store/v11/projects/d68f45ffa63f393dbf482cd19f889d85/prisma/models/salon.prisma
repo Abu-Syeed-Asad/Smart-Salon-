@@ -1,0 +1,13 @@
+model Salon {
+  id             String    @id @default(uuid())
+  name           String
+  openingTime    String    @default("09:00")
+  closingTime    String    @default("21:00")
+  closedWeekdays Int[]     @default([])
+  advanceDays    Int       @default(30)
+  dailyCapacity  Int       @default(40)
+  staff          Staff[]
+  services       Service[]
+  products       Product[]
+  expenses       Expense[]
+}

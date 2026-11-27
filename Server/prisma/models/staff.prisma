@@ -1,0 +1,19 @@
+model Staff {
+  id           String         @id @default(uuid())
+  userId       String         @unique
+  name         String
+  phone        String         @unique
+  passwordHash String
+  role         Role
+  active       Boolean        @default(true)
+  available    Boolean        @default(true)
+  salonId      String?
+  salon        Salon?         @relation(fields: [salonId], references: [id])
+  salary       Decimal        @default(0) @db.Decimal(12, 2)
+  sessions     Session[]
+  otp          Otp?
+  tickets      Ticket[]
+  counters     Counter[]
+  createdAt    DateTime       @default(now())
+  payouts      SalaryPayout[]
+}

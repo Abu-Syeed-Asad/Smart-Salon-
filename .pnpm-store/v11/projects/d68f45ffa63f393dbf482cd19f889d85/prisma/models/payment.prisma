@@ -1,0 +1,12 @@
+model Payment {
+  id         String   @id @default(uuid())
+  ticketId   String   @unique
+  ticket     Ticket   @relation(fields: [ticketId], references: [id])
+  amount     Decimal  @db.Decimal(12, 2)
+  method     Method
+  reference  String?
+  recordedBy String
+  createdAt  DateTime @default(now())
+
+  @@unique([method, reference])
+}

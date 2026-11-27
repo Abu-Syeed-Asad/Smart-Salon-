@@ -1,0 +1,80 @@
+import { Router } from "express";
+import * as controller from "./booking.controller.js";
+import * as validation from "./booking.validation.js";
+export const booking = Router();
+booking.post(
+  "/tickets/:id/check-in",
+  validation.checkInValidation,
+  controller.checkIn,
+);
+booking.post(
+  "/tickets/:id/call",
+  validation.callTicketValidation,
+  controller.callTicket,
+);
+booking.post(
+  "/tickets/:id/services/:serviceId/complete",
+  validation.completeTicketServiceValidation,
+  validation.completeTicketValidation,
+  controller.completeTicketService,
+);
+booking.get(
+  "/cutters/:id/queue",
+  validation.getCutterQueueValidation,
+  controller.getCutterQueue,
+);
+booking.post(
+  "/bookings",
+  validation.createBookingValidation,
+  controller.createBooking,
+);
+booking.post(
+  "/manual-bookings",
+  validation.createManualBookingValidation,
+  controller.createManualBooking,
+);
+booking.get(
+  "/bookings/:id",
+  validation.getBookingValidation,
+  controller.getBooking,
+);
+booking.patch(
+  "/tickets/:id/services",
+  validation.updateTicketServicesValidation,
+  controller.updateTicketServices,
+);
+booking.post(
+  "/tickets/:id/cancel",
+  validation.cancelTicketValidation,
+  controller.cancelTicket,
+);
+booking.get(
+  "/staff/queue",
+  validation.getStaffQueueValidation,
+  controller.getStaffQueue,
+);
+booking.post(
+  "/tickets/:id/start",
+  validation.startTicketValidation,
+  controller.startTicket,
+);
+booking.post(
+  "/tickets/:id/complete",
+  validation.completeTicketValidation,
+  controller.completeTicket,
+);
+booking.post(
+  "/tickets/:id/transfer-proposals",
+  validation.proposeTransferValidation,
+  controller.proposeTransfer,
+);
+booking.post(
+  "/transfers/:id/consent",
+  validation.consentToTransferValidation,
+  controller.consentToTransfer,
+);
+booking.post(
+  "/transfers/:id/execute",
+  validation.executeTransferValidation,
+  controller.executeTransfer,
+);

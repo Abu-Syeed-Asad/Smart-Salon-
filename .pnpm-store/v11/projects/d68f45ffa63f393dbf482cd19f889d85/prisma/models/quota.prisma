@@ -1,0 +1,8 @@
+model Quota {
+  customerId String
+  customer   Customer @relation(fields: [customerId], references: [id])
+  date       String
+  used       Int      @default(0)
+
+  @@id([customerId, date])
+}

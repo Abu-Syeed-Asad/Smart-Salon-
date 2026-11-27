@@ -1,0 +1,8 @@
+model Review {
+  id        String   @id @default(uuid())
+  ticketId  String   @unique
+  ticket    Ticket   @relation(fields: [ticketId], references: [id])
+  rating    Int
+  comment   String
+  createdAt DateTime @default(now())
+}

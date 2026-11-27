@@ -1,0 +1,8 @@
+model Counter {
+  cutterId String
+  cutter   Staff  @relation(fields: [cutterId], references: [id])
+  date     String
+  last     Int    @default(0)
+
+  @@id([cutterId, date])
+}

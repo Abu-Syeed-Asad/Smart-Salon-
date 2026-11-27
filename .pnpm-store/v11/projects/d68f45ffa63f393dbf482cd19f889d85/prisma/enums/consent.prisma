@@ -1,0 +1,6 @@
+enum Consent {
+  PENDING
+  ACCEPTED
+  REJECTED
+  EXECUTED
+}
