@@ -1,0 +1,11 @@
+model Product {
+  id                String          @id @default(uuid())
+  salonId           String
+  salon             Salon           @relation(fields: [salonId], references: [id])
+  name              String
+  unit              String
+  quantity          Decimal         @default(0) @db.Decimal(12, 3)
+  lowStockThreshold Decimal         @default(0) @db.Decimal(12, 3)
+  active            Boolean         @default(true)
+  movements         StockMovement[]
+}

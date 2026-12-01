@@ -1,0 +1,8 @@
+model Otp {
+  staffId   String   @id
+  staff     Staff    @relation(fields: [staffId], references: [id])
+  hash      String
+  expiresAt DateTime
+  attempts  Int      @default(0)
+  createdAt DateTime @default(now())
+}
